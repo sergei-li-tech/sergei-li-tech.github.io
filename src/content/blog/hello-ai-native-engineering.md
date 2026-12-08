@@ -1,22 +1,18 @@
 ---
-title: "Why Writing Comes Before Video in AI Engineering"
-description: "How a Markdown-first workflow sharpens architecture ideas, creates durable documentation, and feeds technical video walkthroughs."
+title: "Hello, World!"
+description: "A quick hello and an introduction to what I'll be writing about here."
 pubDate: 2026-12-08
 lang: en
 channel: sergei-li-tech
 youtube_url: ""
-tags: ["ai-engineering", "ai-ops", "ax"]
+tags: ["welcome", "ai-engineering"]
 draft: false
 ---
 
-Most technical content fails before a single frame is recorded: the core thesis is still blurry.
+Hi, I'm Sergei Li — welcome to my blog.
 
-Writing a short, structured engineering post first forces clarity. Every claim has to survive in plain text, every trade-off has to be explicit, and every architecture diagram has to earn its place.
+This is where I'll be sharing practical notes and deep dives on **AI Engineering**, **AI Ops**, **AI Transformation (AX)**, and building reliable AI-native systems.
 
-Once the written note holds up:
+You can also follow along on [YouTube (`@sergei-li-tech`)](https://youtube.com/@sergei-li-tech) and [GitHub (`sergei-li-tech`)](https://github.com/sergei-li-tech), or subscribe via the [RSS feed](/rss.xml).
 
-1. **The blog post** becomes the canonical reference (searchable, linkable, and easy to update).
-2. **The video walkthrough** on [`@sergei-li-tech`](https://youtube.com/@sergei-li-tech) is distilled directly from the post structure.
-3. **Short-form takeaways** for LinkedIn pull directly from the sharpest findings.
-
-More deep dives on AI Engineering, AI Ops, AI Transformation (AX), and evaluation harnesses coming next.
+Thanks for stopping by — more posts coming soon.
