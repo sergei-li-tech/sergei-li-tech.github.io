@@ -1,0 +1,47 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { GITHUB_URL, SITE_TITLE, YOUTUBE_URL } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`About — ${SITE_TITLE}`}
+			description="AI Engineer focused on AI Ops, Agent Experience (AX), and AI-native systems."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>About</h1>
+			<p>
+				Hi, I'm <strong>Sergei Li</strong> — an engineer working at the intersection of{' '}
+				<strong>AI Engineering</strong>, <strong>AI Ops</strong>, and{' '}
+				<strong>Agent Experience (AX)</strong>.
+			</p>
+			<p>
+				With a background in platform engineering and reliability, I focus on what it actually takes
+				to move AI agents from demos to dependable production systems: ontologies, deterministic
+				guardrails, evaluation harnesses, and closed improvement loops.
+			</p>
+			<h2>Where to find me</h2>
+			<ul>
+				<li>
+					<a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">YouTube (@sergei-li-tech)</a>
+					— technical walkthroughs and demos
+				</li>
+				<li>
+					<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub (sergei-li-tech)</a>
+					— open repositories and prototypes
+				</li>
+				<li>
+					<a href="/rss.xml">RSS Feed</a> — subscribe to new posts
+				</li>
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
