@@ -19,4 +19,4 @@ Once the written note holds up:
 2. **The video walkthrough** on [`@sergei-li-tech`](https://youtube.com/@sergei-li-tech) is distilled directly from the post structure.
 3. **Short-form takeaways** for LinkedIn pull directly from the sharpest findings.
 
-More deep dives on AI Engineering, AI Ops, Agent Experience (AX), and evaluation harnesses coming next.
+More deep dives on AI Engineering, AI Ops, AI Transformation (AX), and evaluation harnesses coming next.

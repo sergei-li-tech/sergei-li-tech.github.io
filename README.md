@@ -1,6 +1,6 @@
 # sergei-li-tech.github.io
 
-Personal engineering blog by **Sergei Li** — focused on **AI Engineering**, **AI Ops**, **Agent Experience (AX)**, and **AI-native systems**.
+Personal engineering blog by **Sergei Li** — focused on **AI Engineering**, **AI Ops**, **AI Transformation (AX)**, and **AI-native systems**.
 
 Built with **Astro** and deployed automatically to **GitHub Pages** via `.github/workflows/deploy.yml`.
 
