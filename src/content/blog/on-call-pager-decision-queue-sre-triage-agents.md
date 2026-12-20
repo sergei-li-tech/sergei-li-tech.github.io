@@ -13,7 +13,7 @@ On-call used to start with a wake-up and a scramble: open the ticket, grep logs,
 
 That work is read-heavy, repetitive, and expensive at 2:30 AM. It is also a good fit for an agent with scoped tools, provided the agent stays inside a narrow job: investigate, attach evidence, and stop before anything irreversible.
 
-This post is the written deep dive for Video #1 on [`@sergei-li-tech`](https://youtube.com/@sergei-li-tech). The subject is production architecture for **read-only SRE triage agents**: what three teams have actually published in the last six months, and the four boundaries I would put in place before I trusted one with a pager.
+This is a production architecture note on **read-only SRE triage agents**: how Kiro, Snowflake, and PagerDuty run them, and the four boundaries worth enforcing before putting one on a pager.
 
 ## The shift: from starting the investigation to reviewing it
 
@@ -27,7 +27,7 @@ This only works if the brief is defensible. A confident paragraph with no query 
 
 ## What's actually running in production
 
-The last three to six months produced three public write-ups that are useful because they describe operating systems, including failure modes. The numbers below are **as reported by each team**. I am treating them as published operational results, and as a map of the architecture those teams chose.
+Kiro, Snowflake, and PagerDuty each published a 2026 write-up of a triage agent running against real production load. Those accounts are useful because they describe the operating boundaries the teams chose and the failure modes they hit, which is the part of the architecture that transfers.
 
 ### Kiro data-plane team (August 21, 2026)
 
@@ -135,31 +135,16 @@ The fix they described is the one I would implement on day one:
 
 Learning loops compound whatever you let through. Schema validation is how you decide what is allowed to compound.
 
-## How lean teams and solo founders run this pattern
+## Scaling the pattern down for small teams
 
-You do not need Kiro's ticket volume or Snowflake's pipeline count to use the same architecture. A startup or a solo founder usually has the opposite problem: one person is the on-call rotation, the reviewer, and the person who has to ship the next feature in the morning.
+You do not need Kiro's ticket volume or Snowflake's pipeline count to use the same architecture. On a small team, one engineer is often the on-call rotation, the reviewer, and the person who still has to ship the next feature in the morning.
 
-The lean version of this system is a **scheduled read-only triage agent** that runs when something fails, or on a morning sweep of overnight alerts, and leaves one of two artifacts:
+The smaller version of this system is a **scheduled or event-driven read-only triage agent**. It runs when something fails, or on a morning sweep of overnight alerts, and leaves one of two artifacts: a **morning decision brief** covering what failed, what the evidence shows, which hypotheses were ruled out, and the recommended next action; or a **draft fix PR**, when the cause is a code or config change the agent can propose without merging.
 
-1. A **morning decision brief**: what failed, what the evidence shows, which hypotheses were ruled out, and the recommended next action.
-2. A **draft fix PR**, when the cause is a code or config change the agent can propose without merging.
-
-The runtime can stay small:
-
-- A dispatcher that watches alerts, failed jobs, or a ticket inbox.
-- An agent session with read-only credentials to logs, metrics, traces, and the repo.
-- A short steering file: investigate, attach receipts, never merge, never close, never change severity.
-- A handful of markdown skills for the failures you actually see: deploy regression, dependency timeout, pipeline schema break, certificate expiry.
-- An observability trace for every run, in a tool such as Langfuse, so you can see which tools were called, which queries ran, and where the session stopped.
+The runtime can stay small. A dispatcher watches alerts, failed jobs, or a ticket inbox. An agent session uses read-only credentials to logs, metrics, traces, and the repo. A short steering file tells it to investigate, attach receipts, and never merge, close, or change severity. A handful of markdown skills cover the recurring failure modes you actually see: deploy regression, dependency timeout, pipeline schema break, certificate expiry. Every run is traced in your tracing or observability stack, so you can see which tools were called, which queries ran, and where the session stopped.
 
 Trace the run the same way you would trace a production service. If you cannot reconstruct why the agent recommended a restart, you cannot trust the brief, and you cannot correct the skill that produced it.
 
-For a solo founder, the morning review is the whole on-call process. You open the brief, check the receipts, and decide. If the agent drafted a PR, you review the diff with the investigation attached. The night shift becomes a queue of finished work. Your job is still the judgment.
+When one engineer owns the whole on-call process, the morning review is the work. You open the brief, check the receipts, and decide. If the agent drafted a PR, you review the diff with the investigation attached. The night shift becomes a queue of finished work, and judgment stays with you.
 
-Start with one service or one pipeline family. Keep the credential read-only. Require receipts. Keep merge and ticket resolution in your own hands. Add skills only after a real incident, and only after you have reviewed the draft. That is the same production pattern the larger teams published, scaled to a team of one.
-
-## What's next on `@sergei-li-tech`
-
-The next video on [`@sergei-li-tech`](https://youtube.com/@sergei-li-tech) is the live walkthrough of this pattern: a read-only triage agent catching a failing service or pipeline, posting an evidence-linked diagnosis and a draft PR, and logging the full trace.
-
-The written architecture comes first. The demo is where we watch the decision queue fill in.
+Start with one service or one pipeline family, keep the credential read-only, require receipts, and keep merge and ticket resolution in human hands. Add skills only after a real incident, and only after the draft has been reviewed. That is the same production pattern the larger teams published, scaled down.
